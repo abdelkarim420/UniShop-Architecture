@@ -48,4 +48,6 @@ Le WAR initial ne contenait pas le pilote JDBC et avait été compilé pour une 
 
 ## Sources et dépôt
 
-Le code de cette version se trouve dans le dossier `UniShop-Evaluation-2`. Le lien GitHub reste à renseigner après publication du dépôt. Les WAR locaux contenant la configuration MySQL sont exclus du dépôt.
+Le code de cette version se trouve dans le dossier `UniShop-Evaluation-2`.  Les WAR locaux contenant la configuration MySQL sont exclus du dépôt.
+
+Dépôt GitHub : [https://github.com/abdelkarim420/UniShop-Architecture/tree/main/02-rest](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/02-rest)

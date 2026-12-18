@@ -19,4 +19,9 @@ Les évaluations 3 et 4 proposent des scripts de test. Les tests de commande uti
 
 ## Dépôt GitHub
 
-Le dépôt doit être publié sur le compte GitHub choisi et accessible à l’évaluateur. Après publication, ajouter dans chaque compte rendu le lien vers le dossier correspondant de ce dépôt. Aucun lien GitHub n’a encore été créé.
+[https://github.com/abdelkarim420/UniShop-Architecture](https://github.com/abdelkarim420/UniShop-Architecture)
+
+- [Évaluation 1](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/01-deploiement)
+- [Évaluation 2](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/02-rest)
+- [Évaluation 3](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/03-soa)
+- [Évaluation 4](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/04-microservices)

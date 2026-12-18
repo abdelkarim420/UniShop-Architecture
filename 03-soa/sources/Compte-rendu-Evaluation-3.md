@@ -65,4 +65,6 @@ Les tests automatisés se trouvent dans `tests/processus_http.py` et `tests/cata
 
 ## Code source et dépôt
 
-Le dossier `UniShop-Evaluation-3` contient le code, le modèle BPMN, les tests et ce compte rendu. L’API consommée appartient à `UniShop-Evaluation-2`. Le lien GitHub de l’évaluation reste à renseigner après publication du dépôt correspondant.
+Le dossier `UniShop-Evaluation-3` contient le code, le modèle BPMN, les tests et ce compte rendu. L’API consommée appartient à `UniShop-Evaluation-2`.
+
+Dépôt GitHub : [https://github.com/abdelkarim420/UniShop-Architecture/tree/main/03-soa](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/03-soa)

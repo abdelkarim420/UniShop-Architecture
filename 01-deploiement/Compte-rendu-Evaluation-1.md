@@ -28,3 +28,5 @@ La page Tomcat a confirmé son installation. Le gestionnaire a affiché `/UniSho
 ## Sources
 
 Le dossier `sources` contient le code initial avec une cible Servlet 6.0 adaptée à Tomcat 10.1. Avant la construction, renseigner `src/main/resources/db.properties` pour la base locale. Le script SQL se trouve dans `database`. Le WAR se construit avec `mvn clean package`.
+
+Dépôt GitHub : [https://github.com/abdelkarim420/UniShop-Architecture/tree/main/01-deploiement](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/01-deploiement)

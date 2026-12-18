@@ -63,4 +63,6 @@ Les tests utilisent des bases temporaires. Les données de démonstration démar
 
 ## Sources et dépôt
 
-Le dossier `UniShop-Evaluation-4` contient les sources, les tests, les scripts de démarrage et le schéma. Le lien GitHub reste à renseigner après publication du dépôt de cette évaluation.
+Le dossier `UniShop-Evaluation-4` contient les sources, les tests, les scripts de démarrage et le schéma.
+
+Dépôt GitHub : [https://github.com/abdelkarim420/UniShop-Architecture/tree/main/04-microservices](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/04-microservices)
