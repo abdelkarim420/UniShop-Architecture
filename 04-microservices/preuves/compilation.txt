@@ -1,0 +1,145 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] unishop-microservices                                              [pom]
+[INFO] commun                                                             [jar]
+[INFO] catalogue                                                          [jar]
+[INFO] stock                                                              [jar]
+[INFO] commandes                                                          [jar]
+[INFO] 
+[INFO] ------------------< tn.unishop:unishop-microservices >------------------
+[INFO] Building unishop-microservices 1.0.0                               [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------------------------< tn.unishop:commun >--------------------------
+[INFO] Building commun 1.0.0                                              [2/5]
+[INFO]   from commun\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commun ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commun\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ commun ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ commun ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commun\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ commun ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ commun ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ commun ---
+[INFO] Building jar: C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commun\target\commun-1.0.0.jar
+[INFO] 
+[INFO] ------------------------< tn.unishop:catalogue >------------------------
+[INFO] Building catalogue 1.0.0                                           [3/5]
+[INFO]   from catalogue\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ catalogue ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ catalogue ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ catalogue ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ catalogue ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ catalogue ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ catalogue ---
+[INFO] Building jar: C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\target\catalogue-1.0.0.jar
+[INFO] 
+[INFO] --- dependency:3.6.1:copy-dependencies (dependances) @ catalogue ---
+[INFO] Copying commun-1.0.0.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\target\dependency\commun-1.0.0.jar
+[INFO] Copying jackson-databind-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\target\dependency\jackson-databind-2.18.1.jar
+[INFO] Copying jackson-annotations-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\target\dependency\jackson-annotations-2.18.1.jar
+[INFO] Copying jackson-core-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\target\dependency\jackson-core-2.18.1.jar
+[INFO] Copying h2-2.2.224.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\catalogue\target\dependency\h2-2.2.224.jar
+[INFO] 
+[INFO] --------------------------< tn.unishop:stock >--------------------------
+[INFO] Building stock 1.0.0                                               [4/5]
+[INFO]   from stock\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ stock ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ stock ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ stock ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ stock ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ stock ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ stock ---
+[INFO] Building jar: C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\target\stock-1.0.0.jar
+[INFO] 
+[INFO] --- dependency:3.6.1:copy-dependencies (dependances) @ stock ---
+[INFO] Copying commun-1.0.0.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\target\dependency\commun-1.0.0.jar
+[INFO] Copying jackson-databind-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\target\dependency\jackson-databind-2.18.1.jar
+[INFO] Copying jackson-annotations-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\target\dependency\jackson-annotations-2.18.1.jar
+[INFO] Copying jackson-core-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\target\dependency\jackson-core-2.18.1.jar
+[INFO] Copying h2-2.2.224.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\stock\target\dependency\h2-2.2.224.jar
+[INFO] 
+[INFO] ------------------------< tn.unishop:commandes >------------------------
+[INFO] Building commandes 1.0.0                                           [5/5]
+[INFO]   from commandes\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ commandes ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ commandes ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ commandes ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ commandes ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ commandes ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ commandes ---
+[INFO] Building jar: C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\target\commandes-1.0.0.jar
+[INFO] 
+[INFO] --- dependency:3.6.1:copy-dependencies (dependances) @ commandes ---
+[INFO] Copying commun-1.0.0.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\target\dependency\commun-1.0.0.jar
+[INFO] Copying jackson-databind-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\target\dependency\jackson-databind-2.18.1.jar
+[INFO] Copying jackson-annotations-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\target\dependency\jackson-annotations-2.18.1.jar
+[INFO] Copying jackson-core-2.18.1.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\target\dependency\jackson-core-2.18.1.jar
+[INFO] Copying h2-2.2.224.jar to C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\04-microservices\sources\commandes\target\dependency\h2-2.2.224.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for unishop-microservices 1.0.0:
+[INFO] 
+[INFO] unishop-microservices .............................. SUCCESS [  0.002 s]
+[INFO] commun ............................................. SUCCESS [  2.087 s]
+[INFO] catalogue .......................................... SUCCESS [  1.328 s]
+[INFO] stock .............................................. SUCCESS [  0.191 s]
+[INFO] commandes .......................................... SUCCESS [  0.224 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.934 s
+[INFO] Finished at: 2026-12-18T10:21:11+01:00
+[INFO] ------------------------------------------------------------------------

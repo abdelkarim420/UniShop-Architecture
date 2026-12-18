@@ -1,0 +1,35 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< tn.unishop:UniShop >-------------------------
+[INFO] Building UniShop - Servlets JSP JDBC MySQL 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ UniShop ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ UniShop ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ UniShop ---
+[INFO] skip non existing resourceDirectory C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\01-deploiement\sources\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ UniShop ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ UniShop ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ UniShop ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [UniShop] in [C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\01-deploiement\sources\target\UniShop]
+[INFO] Processing war project
+[INFO] Copying webapp resources [C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\01-deploiement\sources\src\main\webapp]
+[INFO] Building war: C:\Users\USER\Desktop\dsarchi\Rendu-UniShop\01-deploiement\sources\target\UniShop.war
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.105 s
+[INFO] Finished at: 2026-12-18T10:20:39+01:00
+[INFO] ------------------------------------------------------------------------

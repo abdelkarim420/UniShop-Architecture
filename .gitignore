@@ -1,0 +1,6 @@
+**/target/
+**/target-local/
+**/data/
+**/__pycache__/
+*.log
+.env

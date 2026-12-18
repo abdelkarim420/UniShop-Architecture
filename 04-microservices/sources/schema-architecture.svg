@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="titre desc">
+  <title id="titre">Architecture microservices UniShop</title>
+  <desc id="desc">Le client appelle les services REST. Le service Commandes consulte Catalogue et réserve le stock. Chaque service possède sa base H2.</desc>
+  <defs>
+    <marker id="fleche" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#40566b"/></marker>
+  </defs>
+  <rect width="960" height="440" rx="16" fill="#f5f8fb"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#19334b">
+    <text x="32" y="38" font-size="23" font-weight="700">UniShop · architecture microservices</text>
+    <text x="32" y="61" font-size="14">Échanges HTTP / JSON et bases indépendantes</text>
+    <g fill="none" stroke="#40566b" stroke-width="2" marker-end="url(#fleche)">
+      <path d="M172 214 H310"/>
+      <path d="M114 184 V110 H590 V142"/>
+      <path d="M114 244 V322 H590 V292"/>
+      <path d="M480 199 H510 V165 H530"/>
+      <path d="M480 230 H510 V267 H530"/>
+      <path d="M650 165 H758"/>
+      <path d="M650 267 H758"/>
+      <path d="M395 248 V350 H758"/>
+    </g>
+    <g font-size="12" fill="#40566b">
+      <text x="191" y="205">POST commande</text>
+      <text x="335" y="102">GET produits</text>
+      <text x="330" y="316">GET stock</text>
+      <text x="486" y="184">GET</text>
+      <text x="486" y="248">POST</text>
+      <text x="680" y="157">SQL</text><text x="680" y="259">SQL</text>
+      <text x="550" y="343">SQL</text>
+    </g>
+    <g stroke="#467093" stroke-width="1.5">
+      <rect x="44" y="184" width="128" height="60" rx="10" fill="#e2edf7"/>
+      <rect x="310" y="180" width="170" height="68" rx="10" fill="#c9e3f5"/>
+      <rect x="530" y="134" width="120" height="62" rx="10" fill="#d8eee6"/>
+      <rect x="530" y="236" width="120" height="62" rx="10" fill="#d8eee6"/>
+      <rect x="758" y="138" width="155" height="54" rx="20" fill="#e5eaf1"/>
+      <rect x="758" y="240" width="155" height="54" rx="20" fill="#e5eaf1"/>
+      <rect x="758" y="323" width="155" height="54" rx="20" fill="#e5eaf1"/>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="600">
+      <text x="108" y="219">Client</text>
+      <text x="395" y="208">Commandes</text>
+      <text x="590" y="160">Catalogue</text>
+      <text x="590" y="262">Stock</text>
+      <text x="835" y="160">H2 catalogue</text>
+      <text x="835" y="262">H2 stock</text>
+      <text x="835" y="345">H2 commandes</text>
+    </g>
+    <g text-anchor="middle" font-size="12" fill="#40566b">
+      <text x="395" y="228">:8094</text><text x="590" y="179">:8092</text><text x="590" y="281">:8093</text>
+    </g>
+  </g>
+</svg>

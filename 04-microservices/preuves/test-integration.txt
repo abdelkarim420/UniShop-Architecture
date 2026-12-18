@@ -1,0 +1,1 @@
+OK : catalogue, recherche, commande, stock, répétition, refus, annulation, reprise et persistance.

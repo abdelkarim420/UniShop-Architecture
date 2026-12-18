@@ -1,0 +1,9 @@
+target/
+target-local/
+*.war
+*.log
+.env
+db.local.properties
+.idea/
+*.iml
+.DS_Store

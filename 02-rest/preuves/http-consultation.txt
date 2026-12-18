@@ -1,0 +1,69 @@
+GET http://localhost:8080/UniShop-rest/produits
+HTTP 200
+
+GET http://localhost:8080/UniShop-rest/api/produits
+HTTP 200
+
+[
+  {
+    "id": 4,
+    "nom": "Casque audio",
+    "description": "Casque audio filaire avec microphone.",
+    "prix": 119.5,
+    "categorie": "Audio",
+    "stock": 18
+  },
+  {
+    "id": 3,
+    "nom": "Clavier USB",
+    "description": "Clavier USB AZERTY.",
+    "prix": 69.0,
+    "categorie": "Accessoires",
+    "stock": 24
+  },
+  {
+    "id": 1,
+    "nom": "Ordinateur portable",
+    "description": "Ordinateur portable pour les études et le développement.",
+    "prix": 1899.0,
+    "categorie": "Informatique",
+    "stock": 12
+  },
+  {
+    "id": 2,
+    "nom": "Souris sans fil",
+    "description": "Souris sans fil avec récepteur USB.",
+    "prix": 49.9,
+    "categorie": "Accessoires",
+    "stock": 40
+  }
+]
+
+GET http://localhost:8080/UniShop-rest/api/produits?q=souris
+HTTP 200
+
+[
+  {
+    "id": 2,
+    "nom": "Souris sans fil",
+    "description": "Souris sans fil avec récepteur USB.",
+    "prix": 49.9,
+    "categorie": "Accessoires",
+    "stock": 40
+  }
+]
+
+GET http://localhost:8080/UniShop-rest/api/produits/1
+HTTP 200
+
+{
+  "id": 1,
+  "nom": "Ordinateur portable",
+  "description": "Ordinateur portable pour les études et le développement.",
+  "prix": 1899.0,
+  "categorie": "Informatique",
+  "stock": 12
+}
+
+GET http://localhost:8080/UniShop-rest/api/produits/999
+HTTP 404

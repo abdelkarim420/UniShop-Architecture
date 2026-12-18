@@ -1,0 +1,48 @@
+GET http://127.0.0.1:8092/produits
+HTTP 200
+
+[
+  {
+    "id": 1,
+    "nom": "Ordinateur portable",
+    "description": "Ordinateur portable pour les études et le développement.",
+    "prix": 1899.0,
+    "categorie": "Informatique"
+  },
+  {
+    "id": 2,
+    "nom": "Souris sans fil",
+    "description": "Souris sans fil avec récepteur USB.",
+    "prix": 49.9,
+    "categorie": "Accessoires"
+  },
+  {
+    "id": 3,
+    "nom": "Clavier USB",
+    "description": "Clavier USB AZERTY.",
+    "prix": 69.0,
+    "categorie": "Accessoires"
+  },
+  {
+    "id": 4,
+    "nom": "Casque audio",
+    "description": "Casque audio filaire avec microphone.",
+    "prix": 119.5,
+    "categorie": "Audio"
+  }
+]
+
+GET http://127.0.0.1:8093/stocks/1
+HTTP 200
+
+{
+  "produitId": 1,
+  "disponible": 12
+}
+
+GET http://127.0.0.1:8094/health
+HTTP 200
+
+{
+  "etat": "pret"
+}

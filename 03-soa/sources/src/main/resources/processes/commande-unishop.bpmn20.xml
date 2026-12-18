@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:flowable="http://flowable.org/bpmn"
+ xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+ xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+ xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+ targetNamespace="https://unishop.tn/processes">
+  <process id="commandeUniShop" name="Commande UniShop" isExecutable="true">
+    <startEvent id="debut" name="Demande de commande"/>
+    <serviceTask id="consulter" name="Consulter le produit et le stock" flowable:class="tn.unishop.soa.ConsulterProduit"/>
+    <exclusiveGateway id="disponibilite" name="Produit disponible ?" default="versCommande"/>
+    <serviceTask id="commander" name="Créer la commande REST" flowable:class="tn.unishop.soa.CreerCommande"/>
+    <exclusiveGateway id="resultat" name="Commande acceptée ?" default="versRefus"/>
+    <endEvent id="absent" name="Produit introuvable"/>
+    <endEvent id="stock" name="Stock insuffisant"/>
+    <endEvent id="confirmee" name="Commande créée"/>
+    <endEvent id="refusee" name="Commande refusée"/>
+    <sequenceFlow id="f1" sourceRef="debut" targetRef="consulter"/>
+    <sequenceFlow id="f2" sourceRef="consulter" targetRef="disponibilite"/>
+    <sequenceFlow id="versAbsent" sourceRef="disponibilite" targetRef="absent"><conditionExpression xsi:type="tFormalExpression"><![CDATA[${!produitTrouve}]]></conditionExpression></sequenceFlow>
+    <sequenceFlow id="versStock" sourceRef="disponibilite" targetRef="stock"><conditionExpression xsi:type="tFormalExpression"><![CDATA[${produitTrouve && !stockSuffisant}]]></conditionExpression></sequenceFlow>
+    <sequenceFlow id="versCommande" sourceRef="disponibilite" targetRef="commander"/>
+    <sequenceFlow id="f3" sourceRef="commander" targetRef="resultat"/>
+    <sequenceFlow id="versSucces" sourceRef="resultat" targetRef="confirmee"><conditionExpression xsi:type="tFormalExpression"><![CDATA[${commandeAcceptee}]]></conditionExpression></sequenceFlow>
+    <sequenceFlow id="versRefus" sourceRef="resultat" targetRef="refusee"/>
+  </process>
+  <bpmndi:BPMNDiagram id="diagramme"><bpmndi:BPMNPlane id="plan" bpmnElement="commandeUniShop">
+    <bpmndi:BPMNShape id="sDebut" bpmnElement="debut"><dc:Bounds x="60" y="202" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sConsulter" bpmnElement="consulter"><dc:Bounds x="140" y="180" width="150" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sDisponibilite" bpmnElement="disponibilite" isMarkerVisible="true"><dc:Bounds x="335" y="195" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sCommander" bpmnElement="commander"><dc:Bounds x="440" y="180" width="150" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sResultat" bpmnElement="resultat" isMarkerVisible="true"><dc:Bounds x="635" y="195" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sAbsent" bpmnElement="absent"><dc:Bounds x="342" y="52" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sStock" bpmnElement="stock"><dc:Bounds x="342" y="322" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sConfirmee" bpmnElement="confirmee"><dc:Bounds x="750" y="202" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sRefusee" bpmnElement="refusee"><dc:Bounds x="642" y="322" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="e1" bpmnElement="f1"><di:waypoint x="96" y="220"/><di:waypoint x="140" y="220"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="e2" bpmnElement="f2"><di:waypoint x="290" y="220"/><di:waypoint x="335" y="220"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="eAbsent" bpmnElement="versAbsent"><di:waypoint x="360" y="195"/><di:waypoint x="360" y="88"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="eStock" bpmnElement="versStock"><di:waypoint x="360" y="245"/><di:waypoint x="360" y="322"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="eCommande" bpmnElement="versCommande"><di:waypoint x="385" y="220"/><di:waypoint x="440" y="220"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="e3" bpmnElement="f3"><di:waypoint x="590" y="220"/><di:waypoint x="635" y="220"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="eSucces" bpmnElement="versSucces"><di:waypoint x="685" y="220"/><di:waypoint x="750" y="220"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="eRefus" bpmnElement="versRefus"><di:waypoint x="660" y="245"/><di:waypoint x="660" y="322"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>
