@@ -52,9 +52,10 @@ Le stock peut changer entre la consultation et la commande. Le processus traite 
 | Produit absent | 404 |
 | Demande invalide | 400 |
 | Service produit indisponible | 502 |
-| Catalogue UniShop local | HTTP 500 d’accès aux données lors de la dernière vérification |
+| Catalogue UniShop local | HTTP 200, quatre produits lors de la dernière vérification |
+| Processus avec catalogue réel | 409 pour stock insuffisant et 404 pour produit absent |
 
-Les preuves se trouvent dans `preuves`. Les tests de création utilisent une API simulée et ne modifient pas MySQL. Le test `catalogue_reel.py` nécessite une API UniShop et une base disponibles.
+Les preuves se trouvent dans `preuves`. Les tests de création utilisent une API simulée et ne modifient pas MySQL. Le test `catalogue_reel.py` a réussi sans créer de commande. Une erreur HTTP 500 d’accès aux données avait été observée avant cette vérification réussie.
 
 ## Sources et exécution
 
