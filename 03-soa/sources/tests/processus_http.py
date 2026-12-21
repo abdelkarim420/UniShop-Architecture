@@ -70,9 +70,9 @@ def main():
     env = dict(os.environ, UNISHOP_PORT=str(port),
                UNISHOP_API_BASE=f"http://127.0.0.1:{api.server_port}/api")
     base = f"http://127.0.0.1:{port}"
-    classpath = os.pathsep.join([str(ROOT / "target/classes"), str(ROOT / "target/dependency/*")])
+    jar = ROOT / "target/unishop-orchestration-1.0.0.jar"
     with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as log:
-        processus = subprocess.Popen(["java", "-cp", classpath, "tn.unishop.soa.Main"],
+        processus = subprocess.Popen(["java", "-jar", str(jar)],
                                      env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
             for _ in range(120):

@@ -1,14 +1,14 @@
-# Compte rendu technique, évaluation 3
+# Compte rendu technique - évaluation 3
 
-## Objectif et point de départ
+## Objectif
 
-L’évaluation 3 fait évoluer UniShop vers une architecture orientée services. L’application refactorisée de l’évaluation 2 expose le catalogue et la création de commandes via une API REST. Le présent projet réutilise cette API et ajoute un processus de commande exécutable en BPMN 2.0.
+L’évaluation 3 orchestre le processus de commande UniShop avec BPMN 2.0. L’application utilise Spring Boot 3.3.4 et le starter Flowable 7.1.0 pour exécuter le processus et appeler l’API REST de l’évaluation 2.
 
 ## Architecture retenue
 
 ```mermaid
 flowchart LR
-    C[Client] -->|POST JSON| O[Orchestrateur Flowable]
+    C[Client] -->|POST JSON| O[Spring Boot et Flowable]
     O -->|GET produit| A[API REST UniShop]
     O -->|POST commande| A
     A --> S[Services métier]
@@ -16,55 +16,48 @@ flowchart LR
     D --> B[(MySQL)]
 ```
 
-L’orchestrateur coordonne les appels et choisit le parcours à suivre. UniShop conserve les règles métier et l’accès aux données. Le moteur Flowable exécute le fichier BPMN et les tâches Java réalisent les échanges HTTP. Le serveur HTTP Java expose le point d’entrée du processus sur le port 8091.
+Spring Boot démarre le serveur HTTP et configure le moteur Flowable grâce au module `flowable-spring-boot-starter-process`. Le starter déploie automatiquement le modèle placé dans `src/main/resources/processes`. Le client REST et les tâches Java sont des composants Spring injectés dans le processus.
 
-## Réalisation et logique du processus
+## Logique du processus
 
-1. Le client transmet son nom, son adresse électronique, l’identifiant du produit et la quantité.
-2. Le point d’entrée valide les données et démarre le processus `commandeUniShop`.
+1. Le client envoie le nom, l’adresse électronique, le produit et la quantité.
+2. Le contrôleur Spring valide la demande et démarre `commandeUniShop`.
 3. La tâche `ConsulterProduit` appelle `GET /api/produits/{id}`.
 4. Une passerelle termine le processus si le produit est absent ou si le stock est insuffisant.
-5. Sinon, `CreerCommande` appelle `POST /api/commandes`. Une seconde passerelle distingue la commande créée du refus retourné par UniShop.
-6. Le point d’entrée renvoie le statut métier et l’identifiant de l’instance, ainsi que celui de la commande lorsqu’elle est créée.
+5. Sinon, `CreerCommande` appelle `POST /api/commandes`. Une seconde passerelle traite le résultat.
+6. Le contrôleur renvoie le statut, l’identifiant de l’instance et celui de la commande créée.
 
-Le modèle est dans `src/main/resources/processes/commande-unishop.bpmn20.xml`. Les coordonnées graphiques BPMN DI permettent son affichage dans un éditeur compatible. Les classes de coordination et le client HTTP se trouvent dans `src/main/java/tn/unishop/soa`.
+Le fichier `src/main/resources/processes/commande-unishop.bpmn20.xml` contient le modèle exécutable et ses coordonnées graphiques BPMN DI. Les tâches utilisent les expressions Spring `consulterProduit` et `creerCommande`.
 
-## Principes SOA et choix techniques
+## Choix techniques et principes SOA
 
-- **Contrat de service** — les échanges utilisent des ressources HTTP et des objets JSON définis par l’API de l’évaluation 2.
-- **Réutilisation** — l’orchestrateur consomme les opérations existantes sans accéder directement à MySQL.
-- **Séparation des responsabilités** — le processus décrit l’ordre des opérations et les décisions. Les services UniShop vérifient et enregistrent les commandes.
-- **Couplage limité** — l’intégration dépend des chemins et des réponses de l’API. L’adresse de base est configurable.
-- **Orchestration** — Flowable exécute les tâches et les passerelles du modèle. Java 17 fournit le client et le serveur HTTP, Jackson traite le JSON et H2 conserve temporairement l’historique du moteur.
-
-Flowable a été choisi pour exécuter directement le modèle BPMN dans un programme Java. La base H2 en mémoire simplifie la démonstration locale. L’historique du moteur disparaît à son arrêt.
+- **Contrat de service** — l’orchestrateur consomme les ressources HTTP et JSON de l’évaluation 2.
+- **Réutilisation** — les règles de commande et les données MySQL restent dans UniShop.
+- **Séparation des responsabilités** — le contrôleur reçoit les demandes, le modèle BPMN coordonne les étapes et le client HTTP réalise les appels.
+- **Spring Boot** — le starter web fournit le serveur HTTP et l’injection de dépendances. Le starter Flowable configure le moteur BPMN.
+- **Persistance de démonstration** — H2 en mémoire conserve l’historique du moteur pendant son exécution.
 
 ## Difficultés et solutions
 
-Le stock peut changer entre la consultation et la création. Le processus traite donc aussi le refus de la création retourné par l’API. Les erreurs de communication produisent une réponse 502. Si la réponse à une création est perdue, le résultat doit être vérifié dans UniShop avant une nouvelle tentative pour éviter un doublon. Une exécution durable avec reprise automatique demanderait une persistance et un mécanisme d’idempotence adaptés.
-
-La compilation Maven produit les classes et copie les dépendances dans `target/dependency`. Le modèle BPMN et ses tâches ont été chargés et exécutés pendant les tests.
+Le stock peut changer entre la consultation et la commande. Le processus traite aussi un refus retourné par l’API lors de la création. Une erreur de communication retourne 502. Si la réponse à une création est perdue, il faut vérifier la commande avant de réessayer.
 
 ## Preuves de fonctionnement
 
-Les tests ont été exécutés sur ce poste après compilation avec Java 17.
-
 | Vérification | Résultat observé |
 | --- | --- |
-| Compilation Maven | Réussie |
-| Commande sur API simulée | 201, identifiant retourné et stock passé de 5 à 3 |
-| Stock insuffisant | 409, aucune commande supplémentaire |
+| Maven et Spring Boot | Compilation et JAR exécutables réussis |
+| Tests Spring Boot et Flowable | 6 réussis, modèle BPMN déployé |
+| Commande sur API simulée | 201, stock passé de 5 à 3 |
+| Stock insuffisant ou refus | 409 |
 | Produit absent | 404 |
 | Demande invalide | 400 |
-| Refus de création simulé | 409 |
-| Service produit indisponible simulé | 502 |
-| Catalogue UniShop réel | 200, quatre produits consultés |
-| Processus avec catalogue réel | 409 pour stock insuffisant et 404 pour produit absent |
+| Service produit indisponible | 502 |
+| Catalogue UniShop local | HTTP 500 d’accès aux données lors de la dernière vérification |
 
-Les tests automatisés se trouvent dans `tests/processus_http.py` et `tests/catalogue_reel.py`. La création réussie a été testée sur une API simulée. Les vérifications sur le catalogue réel n’ont créé aucune commande.
+Les preuves se trouvent dans `preuves`. Les tests de création utilisent une API simulée et ne modifient pas MySQL. Le test `catalogue_reel.py` nécessite une API UniShop et une base disponibles.
 
-## Code source et dépôt
+## Sources et exécution
 
-Le dossier `UniShop-Evaluation-3` contient le code, le modèle BPMN, les tests et ce compte rendu. L’API consommée appartient à `UniShop-Evaluation-2`.
+Le projet Maven se trouve dans `sources`. Importer le dossier dans Eclipse avec Maven → Existing Maven Projects, puis lancer `Main` comme application Java ou exécuter `mvn spring-boot:run`. Les instructions détaillées figurent dans le README du projet.
 
 Dépôt GitHub : [https://github.com/abdelkarim420/UniShop-Architecture/tree/main/03-soa](https://github.com/abdelkarim420/UniShop-Architecture/tree/main/03-soa)

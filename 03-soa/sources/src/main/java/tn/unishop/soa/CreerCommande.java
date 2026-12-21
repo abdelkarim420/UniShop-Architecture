@@ -2,11 +2,16 @@ package tn.unishop.soa;
 
 import org.flowable.engine.delegate.DelegateExecution;
 import org.flowable.engine.delegate.JavaDelegate;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CreerCommande implements JavaDelegate {
+    private final UniShopClient client;
+    public CreerCommande(UniShopClient client) { this.client = client; }
+
     @Override public void execute(DelegateExecution execution) {
         try {
-            var id = new UniShopClient().commander((String) execution.getVariable("nom"), (String) execution.getVariable("email"),
+            var id = client.commander((String) execution.getVariable("nom"), (String) execution.getVariable("email"),
                 ((Number) execution.getVariable("produitId")).intValue(), ((Number) execution.getVariable("quantite")).intValue());
             execution.setVariable("commandeAcceptee", id.isPresent());
             execution.setVariable("statut", id.isPresent() ? "COMMANDEE" : "COMMANDE_REFUSEE");

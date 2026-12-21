@@ -25,16 +25,17 @@ def appel(url, contenu=None):
 def main():
     api = os.environ.get("UNISHOP_API_BASE", "http://localhost:8080/UniShop-rest/api").rstrip("/")
     code, produits = appel(api + "/produits")
-    assert code == 200 and produits, "Catalogue réel indisponible ou vide"
+    if code != 200 or not produits:
+        raise SystemExit(f"Catalogue UniShop indisponible ou vide (HTTP {code}). Vérifiez l’API REST et sa base.")
     produit = produits[0]
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     env = dict(os.environ, UNISHOP_PORT=str(port), UNISHOP_API_BASE=api)
-    classpath = os.pathsep.join([str(ROOT / "target/classes"), str(ROOT / "target/dependency/*")])
+    jar = ROOT / "target/unishop-orchestration-1.0.0.jar"
     base = f"http://127.0.0.1:{port}"
     with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as log:
-        processus = subprocess.Popen(["java", "-cp", classpath, "tn.unishop.soa.Main"],
+        processus = subprocess.Popen(["java", "-jar", str(jar)],
                                      env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
             for _ in range(120):

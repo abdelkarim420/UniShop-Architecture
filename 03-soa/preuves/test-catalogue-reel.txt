@@ -1,1 +1,1 @@
-OK : catalogue réel consulté, stock insuffisant et produit absent, aucune commande créée.
+Catalogue UniShop indisponible ou vide (HTTP 500). Vérifiez l’API REST et sa base.

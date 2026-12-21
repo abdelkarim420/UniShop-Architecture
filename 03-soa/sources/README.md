@@ -1,45 +1,42 @@
-# UniShop, évaluation 3
+# UniShop — SOA avec Spring Boot et Flowable
 
-Ce projet orchestre le processus de commande avec Flowable et l’API REST de l’évaluation 2. Le modèle exécutable se trouve dans `src/main/resources/processes/commande-unishop.bpmn20.xml`. Il peut être ouvert dans un éditeur compatible BPMN 2.0.
+Le processus BPMN de commande consomme l’API REST UniShop de l’évaluation 2. Spring Boot lance le serveur HTTP et le starter Flowable déploie le modèle BPMN.
 
-## Démarrage sous Windows
+## Prérequis
 
-Prérequis de compilation et de test
+JDK 17, Maven et une instance UniShop REST disponible sur Tomcat avec sa base. Python 3 est nécessaire pour les tests HTTP externes.
 
-- JDK 17, Maven et Python 3
-- UniShop REST déployé dans Tomcat et sa base disponible
+## Démarrer
 
-Depuis ce dossier, lancer les commandes suivantes dans PowerShell.
+Depuis ce dossier dans PowerShell
 
 ```powershell
 mvn clean package
-java -cp "target\classes;target\dependency\*" tn.unishop.soa.Main
+java -jar target/unishop-orchestration-1.0.0.jar
 ```
 
-Si Maven est installé dans le dossier `tools` du workspace, la première commande peut être remplacée par `..\tools\apache-maven-3.9.9\bin\mvn.cmd clean package`.
+On peut également lancer `mvn spring-boot:run`. Dans Eclipse, importer le dossier avec File → Import → Maven → Existing Maven Projects, puis exécuter `tn.unishop.soa.Main` comme Java Application.
 
-Le moteur écoute sur `http://127.0.0.1:8091`. Par défaut, il appelle `http://localhost:8080/UniShop-rest/api`. Les variables `UNISHOP_API_BASE` et `UNISHOP_PORT` permettent de modifier ces adresses avant le démarrage.
+Le serveur écoute sur `http://127.0.0.1:8091`. Les variables `UNISHOP_PORT` et `UNISHOP_API_BASE` permettent de changer le port et l’adresse de l’API. L’adresse par défaut de l’API est `http://localhost:8080/UniShop-rest/api`.
 
-## Exécuter une commande
+## Appeler le processus
 
-Cet exemple crée une commande réelle et diminue le stock dans la base utilisée par UniShop.
+Cet exemple crée une commande dans la base utilisée par UniShop.
 
 ```powershell
 $demande = @{ nom = 'Client test'; email = 'client@example.org'; produitId = 1; quantite = 1 } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8091/processus/commandes' -ContentType 'application/json' -Body $demande
 ```
 
-`GET /health` indique que le moteur est prêt. `POST /processus/commandes` retourne 201 pour une commande créée, 400 pour une demande invalide, 404 pour un produit absent, 409 pour un stock insuffisant ou un refus et 502 en cas d’échec d’un service. Une réponse 502 après l’envoi de la commande nécessite de vérifier le résultat dans UniShop avant toute nouvelle tentative.
+`GET /health` indique que l’application répond. Le processus retourne 201 pour une commande créée, 400 pour une demande invalide, 404 pour un produit absent, 409 pour un refus et 502 en cas d’échec du service distant. Vérifier le résultat dans UniShop avant de relancer une création dont la réponse a été perdue.
 
 ## Tests
 
-Après la compilation, lancer les tests suivants depuis ce dossier.
-
 ```powershell
+mvn test
+mvn package
 python tests/processus_http.py
 python tests/catalogue_reel.py
 ```
 
-Le premier lance une API simulée et teste la création de commande sans modifier MySQL. Le second nécessite UniShop REST et vérifie les parcours de refus avec le catalogue réel. Les deux scripts démarrent et arrêtent leur propre moteur temporaire.
-
-Le compte rendu et les choix architecturaux figurent dans `Compte-rendu-Evaluation-3.md`.
+Les tests Maven démarrent Spring Boot et Flowable avec un client simulé. Le test HTTP lance le JAR sur un port temporaire avec une API simulée. Le dernier script nécessite le catalogue UniShop réel et ne crée aucune commande.

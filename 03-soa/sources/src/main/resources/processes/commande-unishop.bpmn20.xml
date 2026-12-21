@@ -8,9 +8,9 @@
  targetNamespace="https://unishop.tn/processes">
   <process id="commandeUniShop" name="Commande UniShop" isExecutable="true">
     <startEvent id="debut" name="Demande de commande"/>
-    <serviceTask id="consulter" name="Consulter le produit et le stock" flowable:class="tn.unishop.soa.ConsulterProduit"/>
+    <serviceTask id="consulter" name="Consulter le produit et le stock" flowable:delegateExpression="${consulterProduit}"/>
     <exclusiveGateway id="disponibilite" name="Produit disponible ?" default="versCommande"/>
-    <serviceTask id="commander" name="Créer la commande REST" flowable:class="tn.unishop.soa.CreerCommande"/>
+    <serviceTask id="commander" name="Créer la commande REST" flowable:delegateExpression="${creerCommande}"/>
     <exclusiveGateway id="resultat" name="Commande acceptée ?" default="versRefus"/>
     <endEvent id="absent" name="Produit introuvable"/>
     <endEvent id="stock" name="Stock insuffisant"/>
