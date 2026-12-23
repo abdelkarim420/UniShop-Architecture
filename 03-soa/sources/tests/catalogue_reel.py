@@ -23,7 +23,7 @@ def appel(url, contenu=None):
 
 
 def main():
-    api = os.environ.get("UNISHOP_API_BASE", "http://localhost:8080/UniShop-rest/api").rstrip("/")
+    api = os.environ.get("UNISHOP_API_BASE", "http://localhost:8080/api").rstrip("/")
     code, produits = appel(api + "/produits")
     if code != 200 or not produits:
         raise SystemExit(f"Catalogue UniShop indisponible ou vide (HTTP {code}). Vérifiez l’API REST et sa base.")

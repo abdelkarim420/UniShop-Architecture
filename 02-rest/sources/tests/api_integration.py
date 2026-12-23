@@ -1,10 +1,10 @@
-"""Tests HTTP sur la base H2 isolée du WAR de test. Exécuter sur une instance fraîche."""
+"""Tests HTTP sur l'API Spring Boot avec une base H2 isolée. Exécuter sur une instance fraîche."""
 import json
 import sys
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-base = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8080/UniShop-rest-test').rstrip('/')
+base = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8080').rstrip('/')
 
 def appel(path, attendu, corps=None, type_contenu='application/json'):
     data = None if corps is None else (corps if isinstance(corps, bytes) else json.dumps(corps).encode())

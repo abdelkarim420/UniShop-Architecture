@@ -2,21 +2,21 @@
 
 ## Objectif
 
-L’évaluation 3 orchestre le processus de commande UniShop avec BPMN 2.0. L’application utilise Spring Boot 3.3.4 et le starter Flowable 7.1.0 pour exécuter le processus et appeler l’API REST de l’évaluation 2.
+L’évaluation 3 orchestre le processus de commande UniShop avec BPMN 2.0. L’application utilise Spring Boot 3.3.4 et le starter Camunda 7.22.0 (`camunda-bpm-spring-boot-starter`) pour exécuter le processus et appeler l’API REST de l’évaluation 2.
 
 ## Architecture retenue
 
 ```mermaid
 flowchart LR
-    C[Client] -->|POST JSON| O[Spring Boot et Flowable]
+    C[Client] -->|POST JSON| O[Spring Boot et Camunda 7]
     O -->|GET produit| A[API REST UniShop]
     O -->|POST commande| A
     A --> S[Services métier]
-    S --> D[DAO JDBC]
-    D --> B[(MySQL)]
+    S --> R[Repository JPA]
+    R --> B[(MySQL)]
 ```
 
-Spring Boot démarre le serveur HTTP et configure le moteur Flowable grâce au module `flowable-spring-boot-starter-process`. Le starter déploie automatiquement le modèle placé dans `src/main/resources/processes`. Le client REST et les tâches Java sont des composants Spring injectés dans le processus.
+Spring Boot démarre le serveur HTTP et configure le moteur Camunda 7 grâce au module `camunda-bpm-spring-boot-starter`. Le starter déploie automatiquement le modèle placé dans `src/main/resources/processes`. Le client REST et les tâches Java (`JavaDelegate`) sont des composants Spring injectés dans le processus.
 
 ## Logique du processus
 
@@ -34,7 +34,7 @@ Le fichier `src/main/resources/processes/commande-unishop.bpmn20.xml` contient l
 - **Contrat de service** — l’orchestrateur consomme les ressources HTTP et JSON de l’évaluation 2.
 - **Réutilisation** — les règles de commande et les données MySQL restent dans UniShop.
 - **Séparation des responsabilités** — le contrôleur reçoit les demandes, le modèle BPMN coordonne les étapes et le client HTTP réalise les appels.
-- **Spring Boot** — le starter web fournit le serveur HTTP et l’injection de dépendances. Le starter Flowable configure le moteur BPMN.
+- **Spring Boot** — le starter web fournit le serveur HTTP et l’injection de dépendances. Le starter Camunda 7 configure le moteur BPMN et son historique.
 - **Persistance de démonstration** — H2 en mémoire conserve l’historique du moteur pendant son exécution.
 
 ## Difficultés et solutions
@@ -46,7 +46,7 @@ Le stock peut changer entre la consultation et la commande. Le processus traite 
 | Vérification | Résultat observé |
 | --- | --- |
 | Maven et Spring Boot | Compilation et JAR exécutables réussis |
-| Tests Spring Boot et Flowable | 6 réussis, modèle BPMN déployé |
+| Tests Spring Boot et Camunda 7 | 6 réussis, modèle BPMN déployé |
 | Commande sur API simulée | 201, stock passé de 5 à 3 |
 | Stock insuffisant ou refus | 409 |
 | Produit absent | 404 |

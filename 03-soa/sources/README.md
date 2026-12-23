@@ -1,10 +1,10 @@
-# UniShop — SOA avec Spring Boot et Flowable
+# UniShop — SOA avec Spring Boot et Camunda 7
 
-Le processus BPMN de commande consomme l’API REST UniShop de l’évaluation 2. Spring Boot lance le serveur HTTP et le starter Flowable déploie le modèle BPMN.
+Le processus BPMN de commande consomme l’API REST UniShop de l’évaluation 2. Spring Boot lance le serveur HTTP et le starter Camunda 7 déploie le modèle BPMN.
 
 ## Prérequis
 
-JDK 17, Maven et une instance UniShop REST disponible sur Tomcat avec sa base. Python 3 est nécessaire pour les tests HTTP externes.
+JDK 17, Maven et une instance de l’API REST Spring Boot de l’évaluation 2 disponible sur `http://localhost:8080` avec sa base MySQL. Python 3 est nécessaire pour les tests HTTP externes.
 
 ## Démarrer
 
@@ -17,7 +17,7 @@ java -jar target/unishop-orchestration-1.0.0.jar
 
 On peut également lancer `mvn spring-boot:run`. Dans Eclipse, importer le dossier avec File → Import → Maven → Existing Maven Projects, puis exécuter `tn.unishop.soa.Main` comme Java Application.
 
-Le serveur écoute sur `http://127.0.0.1:8091`. Les variables `UNISHOP_PORT` et `UNISHOP_API_BASE` permettent de changer le port et l’adresse de l’API. L’adresse par défaut de l’API est `http://localhost:8080/UniShop-rest/api`.
+Le serveur écoute sur `http://127.0.0.1:8091`. Les variables `UNISHOP_PORT` et `UNISHOP_API_BASE` permettent de changer le port et l’adresse de l’API. L’adresse par défaut de l’API est `http://localhost:8080/api` (contexte racine de l’application Spring Boot de l’évaluation 2).
 
 ## Appeler le processus
 
@@ -39,4 +39,4 @@ python tests/processus_http.py
 python tests/catalogue_reel.py
 ```
 
-Les tests Maven démarrent Spring Boot et Flowable avec un client simulé. Le test HTTP lance le JAR sur un port temporaire avec une API simulée. Le dernier script nécessite le catalogue UniShop réel et ne crée aucune commande.
+Les tests Maven démarrent Spring Boot et Camunda 7 avec un client simulé. Le test HTTP lance le JAR sur un port temporaire avec une API simulée. Le dernier script nécessite le catalogue UniShop réel et ne crée aucune commande.

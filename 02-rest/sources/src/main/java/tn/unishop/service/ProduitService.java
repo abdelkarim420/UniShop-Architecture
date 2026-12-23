@@ -1,27 +1,27 @@
 package tn.unishop.service;
 
-import tn.unishop.dao.ProduitDAO;
-import tn.unishop.model.Produit;
-import java.sql.SQLException;
+import org.springframework.stereotype.Service;
+import tn.unishop.entity.Produit;
+import tn.unishop.repository.ProduitRepository;
+
 import java.util.List;
 import java.util.Optional;
 
-/** Point d'entrée métier partagé par les interfaces JSP et REST. */
+/** Règles métier de consultation du catalogue, sans dépendance HTTP ni JDBC. */
+@Service
 public class ProduitService {
-    private final ProduitDAO produits;
+    private final ProduitRepository produits;
 
-    public ProduitService() { this(new ProduitDAO()); }
-    public ProduitService(ProduitDAO produits) { this.produits = produits; }
+    public ProduitService(ProduitRepository produits) { this.produits = produits; }
 
-    public List<Produit> catalogue(String terme) throws SQLException {
-        return terme == null || terme.isBlank() ? produits.lister() : produits.rechercher(terme.trim());
+    public List<Produit> catalogue(String terme) {
+        return terme == null || terme.isBlank()
+            ? produits.findAll(org.springframework.data.domain.Sort.by("nom"))
+            : produits.rechercher(terme.trim());
     }
 
-    public Optional<Produit> trouverParId(int id) throws SQLException {
+    public Optional<Produit> trouverParId(int id) {
         if (id < 1) throw new IllegalArgumentException("Identifiant produit invalide.");
-        return produits.trouverParId(id);
+        return produits.findById(id);
     }
-
-    public List<Produit> lister() throws SQLException { return catalogue(null); }
-    public List<Produit> rechercher(String terme) throws SQLException { return catalogue(terme); }
 }

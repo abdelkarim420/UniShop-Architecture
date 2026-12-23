@@ -13,9 +13,14 @@ Chaque dossier contient les sources, le compte rendu modifiable et les preuves. 
 
 ## Exécution
 
-Consulter le README de chaque dossier `sources`. Pour les évaluations 1 et 2, renseigner les paramètres JDBC de la base locale avant de construire le WAR. Les exemples fournis utilisent des valeurs de démonstration.
+Consulter le README de chaque dossier `sources`. JDK 17 et Maven sont requis.
 
-Les évaluations 3 et 4 proposent des scripts de test. Les tests de commande utilisent des données isolées. L’évaluation 3 dépend de l’API REST de l’évaluation 2 pour consulter le catalogue réel.
+- **Évaluation 1** (`01-deploiement`) : version historique Servlets/JSP/JDBC à déployer en WAR sur Tomcat 10.1 avec la base MySQL `unishop_db.sql`.
+- **Évaluation 2** (`02-rest/sources`) : application **Spring Boot 3.3.4** (`@RestController`, `@Service`, `JpaRepository`, entités JPA) lancée avec `mvn spring-boot:run` ou `java -jar`. Elle écoute sur `http://localhost:8080` (contexte racine) et utilise la base MySQL inchangée `unishop_db.sql` (paramètres dans `application.properties`, surchargeables via `DB_URL`, `DB_USER`, `DB_PASSWORD`).
+- **Évaluation 3** (`03-soa/sources`) : **Camunda 7.22.0** (`camunda-bpm-spring-boot-starter`) sur Spring Boot 3.3.4, port 8091. Démarrer d’abord l’API de l’évaluation 2, puis lancer `tn.unishop.soa.Main` ou `mvn spring-boot:run`.
+- **Évaluation 4** (`04-microservices/sources`) : suivre le README du dossier.
+
+Les évaluations 2, 3 et 4 proposent des scripts de test. Les tests de commande utilisent des données isolées. L’évaluation 3 dépend de l’API REST de l’évaluation 2 (`http://localhost:8080/api`) pour consulter le catalogue réel.
 
 ## Dépôt GitHub
 
